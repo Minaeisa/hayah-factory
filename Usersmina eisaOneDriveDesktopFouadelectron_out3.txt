@@ -1,0 +1,7 @@
+START
+require(electron) type=string
+global.electron=undefined
+electron globals=
+electron version=40.6.1
+process.type=undefined
+DONE

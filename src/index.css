@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary:   #6366f1;
+  --color-secondary: #a855f7;
+  --color-accent:    #10b981;
+  --color-danger:    #ef4444;
+  --color-warning:   #f59e0b;
+  --color-bg-main:   #0f172a;
+  --color-text-main: #f8fafc;
+  --color-text-dim:  #94a3b8;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  :root {
+    --primary:      #6366f1;
+    --primary-glow: rgba(99, 102, 241, 0.4);
+    --secondary:    #a855f7;
+    --accent:       #10b981;
+    --danger:       #ef4444;
+    --warning:      #f59e0b;
+
+    --bg-main:        #0f172a;
+    --surface:        rgba(30, 41, 59, 0.7);
+    --surface-border: rgba(255, 255, 255, 0.1);
+    --card-bg:        rgba(255, 255, 255, 0.03);
+
+    --text-main: #f8fafc;
+    --text-dim:  #94a3b8;
+
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    background: var(--bg-main);
+    background-image:
+      linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 27, 75, 0.9) 100%),
+      url('./assets/images/packaging_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+    font-family: 'Tajawal', 'Segoe UI', 'Arabic Typesetting', 'Arial', system-ui, sans-serif;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'Outfit', monospace;
+  }
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Glassmorphism ─────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: var(--transition);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px var(--primary-glow);
+}
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* ── Scrollbars ────────────────────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+main::-webkit-scrollbar       { width: 6px; }
+main::-webkit-scrollbar-track { background: transparent; }
+main::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+/* ── RTL helpers ───────────────────────────────────────────────────────── */
+.rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* ── Print styles ──────────────────────────────────────────────────────── */
+@media print {
+  @page {
+    size: A4;
+    margin: 0.5cm;
+  }
+
+  html, body {
+    background: white !important;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide the entire app UI */
+  header, nav, main, footer, .no-print, .glass { display: none !important; }
+
+  /* Show only the printable invoice */
+  .print-only {
+    display: block !important;
+    visibility: visible !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .bg-gray-100 { background-color: #f3f4f6 !important; -webkit-print-color-adjust: exact; }
+  .bg-gray-200 { background-color: #e5e7eb !important; -webkit-print-color-adjust: exact; }
+  .bg-gray-50  { background-color: #f9fafb !important; -webkit-print-color-adjust: exact; }
+}

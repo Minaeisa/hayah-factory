@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+  <!-- Outer circle -->
+  <circle cx="28" cy="28" r="27" stroke="#6366f1" stroke-width="1.5" fill="rgba(99,102,241,0.12)"/>
+
+  <!-- Left stalk -->
+  <line x1="21" y1="42" x2="21" y2="28" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="21" cy="24" rx="3.2" ry="5" fill="#10b981" opacity="0.9" transform="rotate(-12 21 24)"/>
+
+  <!-- Center stalk (tallest) -->
+  <line x1="28" y1="42" x2="28" y2="20" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="28" cy="15.5" rx="3.5" ry="5.5" fill="#10b981"/>
+
+  <!-- Right stalk -->
+  <line x1="35" y1="42" x2="35" y2="28" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="35" cy="24" rx="3.2" ry="5" fill="#10b981" opacity="0.9" transform="rotate(12 35 24)"/>
+
+  <!-- Binding at bottom -->
+  <path d="M15 42 Q28 45 41 42" stroke="#6366f1" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Small leaves on center stalk -->
+  <path d="M28 33 Q22 30 21 26" stroke="#10b981" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/>
+  <path d="M28 33 Q34 30 35 26" stroke="#10b981" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/>
+</svg>
